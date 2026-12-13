@@ -209,6 +209,10 @@ main > .section:first-child {
   color: var(--link);
 }
 
+.intro .job-line {
+  color: var(--award);
+}
+
 h2,
 h3 {
   margin: 0;
