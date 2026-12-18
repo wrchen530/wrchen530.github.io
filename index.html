@@ -79,7 +79,7 @@
           </p>
 
           <p class="job-line">
-            I will graduate in 2027 and am seeking Research Scientist positions. Feel free to reach out!
+            I will graduate in 2027 and am seeking Research Scientist / Member of Technical Staff positions. Feel free to reach out!
           </p>
       </div>
     </header>
@@ -87,8 +87,9 @@
     <main>
       <section class="section" id="news">
         <h2>News</h2>
-        <!-- Newest first. Keep exactly 5 items here; move older ones into the <details> block below. -->
+        <!-- Newest first. Keep exactly 6 items here; move older ones into the <details> block below. -->
         <ul class="news-list">
+          <li><time>11/2026</time><span><a class="method-link" href="https://leeby68.github.io/CalibAnyView/">CalibAnyView</a> has been accepted to <strong class="venue-name">AAAI 2027</strong>!</span></li>
           <li><time>09/2026</time><span><a class="method-link" href="https://ganlinzhang.xyz/BA-T/">BA-T</a> has been accepted to <strong class="venue-name">NeurIPS 2026</strong>!</span></li>
           <li><time>07/2026</time><span>I started as a Research Scientist Intern at <strong>Meta</strong>, working on world models and robotics!</span></li>
           <li><time>05/2026</time><span><a class="method-link" href="https://openreview.net/forum?id=BWhC4ezzeE">DynaTok</a> (Google SR project) has been accepted to <strong class="venue-name">ICML 2026</strong>!</span></li>
@@ -170,9 +171,23 @@
         -->
         <div class="publication-list">
           <article class="publication-card">
+            <a class="publication-media media-contain" href="kinvas/" aria-label="Open the Kinvas project page">
+              <video autoplay muted loop playsinline preload="metadata" poster="images/kinvas.webp" aria-label="Kinvas title over a wall of robot rollout videos"><source src="images/kinvas.mp4" type="video/mp4"></video>
+              <video class="media-animated" autoplay muted loop playsinline preload="metadata" aria-label="Kinvas pipeline: camera views and the robot rendered into kinematic canvases, predicted by Kinvas-WAM with future video"><source src="images/kinvas_pipeline.mp4" type="video/mp4"></video>
+            </a>
+            <div class="publication-copy">
+              <p class="venue-tags"><span class="venue-tag">arXiv</span></p>
+              <h3><a href="kinvas/">Kinvas: Grounding World Action Models with Kinematic Canvases</a></h3>
+              <p class="authors"><strong>Weirong Chen</strong>, <a href="https://scholar.google.com/citations?user=P9l4zHIAAAAJ&amp;hl=en">Duncan Frost</a>, <a href="https://henryhj.github.io/">Henry Howard-Jenkins</a>, <a href="https://www.popov.im/">Stefan Popov</a>, <a href="https://oscmansan.github.io/">Oscar Mañas</a>, <a href="https://scholar.google.com/citations?user=2q5p4RsAAAAJ&amp;hl=en">Hauke Strasdat</a>, <a href="https://hanzhic.github.io/">Hanzhi Chen</a>, <a href="https://scholar.google.com/citations?user=eUAgpwkAAAAJ&amp;hl=en">Lingni Ma</a>, <a href="https://cvg.cit.tum.de/members/cremers">Daniel Cremers</a>, <a href="https://jakobengel.github.io/">Jakob Julian Engel</a>, <a href="https://nihalsid.github.io/">Yawar Siddiqui</a></p>
+              <p class="resource-links"><a href="kinvas/">Project Page</a> / <span class="resource-disabled">arXiv / Code (coming soon)</span></p>
+              <p class="summary">A world action model that predicts a pixel-aligned <em>kinematic canvas</em> of the robot's own body and cameras alongside future video and actions, and foveates on the gripper.</p>
+            </div>
+          </article>
+
+          <article class="publication-card">
             <a class="publication-media media-contain" href="anchor-complete/" aria-label="Open the AnchorComplete project page">
-              <img loading="lazy" src="images/anchorcomplete_pipeline_thumb.webp?v=overview-video-v1" alt="Apartment split view: partial input point cloud on the left, completed AnchorComplete mesh on the right">
-              <img class="media-animated" loading="lazy" src="images/anchorcomplete_pipeline_hover.gif?v=overview-video-v1" alt="AnchorComplete overview animation: a three-row grid of scenes sweeping between partial point clouds and completed meshes">
+              <img loading="lazy" src="images/anchorcomplete_pipeline_thumb.webp?v=labels-v2" alt="Apartment split view: partial input point cloud on the left, completed AnchorComplete mesh on the right">
+              <video class="media-animated" autoplay muted loop playsinline preload="metadata" aria-label="AnchorComplete overview animation: a three-row grid of scenes sweeping between partial point clouds and completed meshes"><source src="images/anchorcomplete_pipeline_hover.mp4" type="video/mp4"></video>
             </a>
             <div class="publication-copy">
               <p class="venue-tags"><span class="venue-tag">arXiv</span></p>
@@ -180,6 +195,19 @@
               <p class="authors"><strong>Weirong Chen</strong>, <a href="https://scholar.google.com/citations?user=YpxxJlEAAAAJ&amp;hl=en">Ismail El-Yamany</a>, <a href="https://ganlinzhang.xyz/">Ganlin Zhang</a>, <a href="https://physicalvision.github.io/people/~chuanxia">Chuanxia Zheng</a>, <a href="https://www.robots.ox.ac.uk/~vedaldi//">Andrea Vedaldi</a>, <a href="https://cvg.cit.tum.de/members/cremers">Daniel Cremers</a></p>
               <p class="resource-links"><a href="https://arxiv.org/abs/2611.03228">arXiv</a> / <a href="anchor-complete/assets/anchorcomplete-paper-9446aab.pdf">Preprint</a> / <a href="anchor-complete/">Project Page</a></p>
               <p class="summary">A generative framework for recovering complete, metric-scale scene meshes from partial point clouds, with point-conditioned generation and coarse-to-fine completion across scene scales.</p>
+            </div>
+          </article>
+
+          <article class="publication-card">
+            <a class="publication-media" href="https://leeby68.github.io/CalibAnyView/" aria-label="Open the CalibAnyView project page">
+              <img loading="lazy" src="images/calibanyview.webp" alt="Skiing video frame overlaid with CalibAnyView's predicted perspective field: up-vectors and latitude lines">
+            </a>
+            <div class="publication-copy">
+              <p class="venue-tags"><span class="venue-tag" title="AAAI Conference on Artificial Intelligence">AAAI 2027</span></p>
+              <h3><a href="https://leeby68.github.io/CalibAnyView/">CalibAnyView: Beyond Single-View Camera Calibration in the Wild</a></h3>
+              <p class="authors"><a href="https://leeby68.github.io/">Boying Li</a>, <a href="https://chengzhag.github.io/">Cheng Zhang</a>, <strong>Weirong Chen</strong>, Guyuan Chen, <a href="https://cvg.cit.tum.de/members/cremers">Daniel Cremers</a>, <a href="https://jianfei-cai.github.io/">Jianfei Cai</a>, <a href="https://scholar.google.co.uk/citations?user=ATkNLcQAAAAJ">Ian Reid</a>, <a href="https://scholar.google.com/citations?user=VxAuxMwAAAAJ">Hamid Rezatofighi</a></p>
+              <p class="resource-links"><a href="https://arxiv.org/abs/2605.14615">arXiv</a> / <a href="https://leeby68.github.io/CalibAnyView/">Project Page</a> / <a href="https://github.com/LeeBY68/CalibAnyView">Code</a></p>
+              <p class="summary">Unifies single- and sparse multi-view camera calibration: cross-view attention predicts <em>perspective fields</em> that are fused into shared intrinsics and per-view gravity, even for distorted lenses.</p>
             </div>
           </article>
 
@@ -193,7 +221,7 @@
               <h3><a href="https://arxiv.org/abs/2611.01937">Spade-SLAM: Sparse Correspondence Anchors for Dense Self-Supervised Visual SLAM</a></h3>
               <p class="authors"><a href="https://julianpschmitt.github.io/">Julian Philipp Schmitt</a>, <strong>Weirong Chen</strong>, <a href="https://ganlinzhang.xyz/">Ganlin Zhang</a>, <a href="https://fwmb.github.io/">Felix Wimbauer</a>, <a href="https://cvg.cit.tum.de/members/cremers">Daniel Cremers</a></p>
               <p class="resource-links"><a href="https://arxiv.org/abs/2611.01937">arXiv</a> / <a href="https://github.com/JulianPSchmitt/Spade-SLAM">Code</a> <span class="resource-disabled">(coming soon)</span></p>
-              <p class="summary">A self-supervised dense visual SLAM framework that adds a <em>sparse correspondence loss</em> from feature matches to dense photometric warping, stabilizing optimization and narrowing the gap to supervised methods without pose or depth labels.</p>
+              <p class="summary">Self-supervised dense visual SLAM that adds a <em>sparse correspondence loss</em> from feature matches to photometric warping, stabilizing optimization and narrowing the gap to supervised methods.</p>
             </div>
           </article>
 
@@ -214,6 +242,7 @@
           <article class="publication-card">
             <a class="publication-media" href="https://wrchen530.github.io/dynatok/">
               <img loading="lazy" src="images/dynatok.png" alt="DynaTok 4D reconstruction result">
+              <video class="media-animated" autoplay muted loop playsinline preload="metadata" aria-label="DynaTok on four examples, sparse partial input next to the completed dynamic point cloud: a running deer and a rabbit (DT4D) on top, a dense and a sparse Kubric scene below"><source src="images/dynatok_hover.mp4" type="video/mp4"></video>
             </a>
             <div class="publication-copy">
               <p class="venue-tags"><span class="venue-tag" title="International Conference on Machine Learning">ICML 2026</span></p>
