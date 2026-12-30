@@ -781,6 +781,19 @@ tr.ours td:last-child{border-radius:0}
 .hero h1{margin-top:0}
 @media (min-width:1180px){.hero{padding-top:18px}}
 @media (max-width:700px){.hero{padding-top:10px}}
+/* Polish: BibTeX hanging indent, phone spacing */
+.bibtex-card .bf{display:inline-block;padding-left:18ch;text-indent:-18ch}
+@media (max-width:640px){
+  .tldr{text-align:left}
+  .highlights{gap:12px}
+  .highlights article{padding:18px 20px}
+  .highlights h3{margin:10px 0 6px}
+  .bibtex-card pre{white-space:pre;overflow-wrap:normal;overflow-x:auto}
+}
+@media (max-width:380px){
+  .hero-actions{gap:6px}
+  .hero-actions .btn{padding:8px 11px;gap:6px}
+}
 </style>
 <script src="app.js" defer=""></script>
 </head>
@@ -992,18 +1005,18 @@ tr.ours td:last-child{border-radius:0}
   <div class="wrap">
     <div class="section-head"><div class="eyebrow">Citation</div><h2>BibTeX</h2></div>
     <div class="bibtex-card"><button type="button" class="btn btn-soft bib-copy" data-copy="#bibtex-code">Copy</button><pre id="bibtex-code">@misc{chen2026kinvas,
-  title         = {Kinvas: Grounding World Action Models with Kinematic Canvases},
-  author        = {Chen, Weirong and Frost, Duncan and Howard-Jenkins, Henry and Popov, Stefan and Mañas, Oscar and Strasdat, Hauke and Chen, Hanzhi and Ma, Lingni and Cremers, Daniel and Engel, Jakob Julian and Siddiqui, Yawar},
-  year          = {2026},
-  eprint        = {2612.44926},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV}
+<span class="bf">  title         = {Kinvas: Grounding World Action Models with Kinematic Canvases},</span>
+<span class="bf">  author        = {Chen, Weirong and Frost, Duncan and Howard-Jenkins, Henry and Popov, Stefan and Mañas, Oscar and Strasdat, Hauke and Chen, Hanzhi and Ma, Lingni and Cremers, Daniel and Engel, Jakob Julian and Siddiqui, Yawar},</span>
+<span class="bf">  year          = {2026},</span>
+<span class="bf">  eprint        = {2612.44926},</span>
+<span class="bf">  archivePrefix = {arXiv},</span>
+<span class="bf">  primaryClass  = {cs.CV}</span>
 }</pre></div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap footer-inner"><a class="wordmark" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InBhIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGIzZjllIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTNkOTViIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InBiIiB4MT0iMSIgeTE9IjAiIHgyPSIuNSIgeTI9Ii41Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjZjRmOGMiIHN0b3Atb3BhY2l0eT0iLjkyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjY2Y0ZjhjIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGMiIHgxPSIwIiB5MT0iMSIgeDI9Ii41IiB5Mj0iLjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJiOGE4MyIgc3RvcC1vcGFjaXR5PSIuOTIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyYjhhODMiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjQ2NCIgaGVpZ2h0PSI0NjQiIHJ4PSIxMTIiIGZpbGw9InVybCgjcGEpIi8+PHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iNDY0IiBoZWlnaHQ9IjQ2NCIgcng9IjExMiIgZmlsbD0idXJsKCNwYikiLz48cmVjdCB4PSIyNCIgeT0iMjQiIHdpZHRoPSI0NjQiIGhlaWdodD0iNDY0IiByeD0iMTEyIiBmaWxsPSJ1cmwoI3BjKSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02IDApIj48cGF0aCBkPSJNMTIyIDQwMkgyMTgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNzAgOTJWMzkyIiBzdHJva2Utd2lkdGg9IjQ4Ii8+PHBhdGggZD0iTTE3MCAyNTZMMzMwLjMgMTQwLjhNMTcwIDI1NkwzODguNCAzOTAuNCIgc3Ryb2tlLXdpZHRoPSI1NCIvPjxwYXRoIGQ9Ik00MDUuMiAxMzAuMUwzNjEuMyAxNjEuNkwzMjAuNSAxMDQuOEwzNjQuMyA3My4zIiBzdHJva2Utd2lkdGg9IjI4Ii8+PC9nPjxyZWN0IHg9Ii0yNy4wIiB5PSItMjcuMCIgd2lkdGg9IjU0IiBoZWlnaHQ9IjU0IiByeD0iOSIgZmlsbD0iIzJlNTA3NyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzcxLjAgMTExLjYpIHJvdGF0ZSgtMzUuNjkpIi8+PGNpcmNsZSBjeD0iMTcwIiBjeT0iMjU2IiByPSI0MCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjE3MCIgY3k9IjI1NiIgcj0iMTUiIGZpbGw9IiMyZTUwNzciLz48L2c+PC9zdmc+" width="150" height="150" alt="" loading="eager"><span class="wm-text">Kin<span>v</span>as</span></a><p>Private preview. Paper, code and citation links will be added at release.</p><button id="motion-toggle" aria-pressed="false">Auto-play off</button><a href="#top" class="to-top">Back to top ↑</a></div>
+  <div class="wrap footer-inner"><a class="wordmark" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InBhIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGIzZjllIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTNkOTViIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InBiIiB4MT0iMSIgeTE9IjAiIHgyPSIuNSIgeTI9Ii41Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjZjRmOGMiIHN0b3Atb3BhY2l0eT0iLjkyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjY2Y0ZjhjIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGMiIHgxPSIwIiB5MT0iMSIgeDI9Ii41IiB5Mj0iLjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJiOGE4MyIgc3RvcC1vcGFjaXR5PSIuOTIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyYjhhODMiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjQ2NCIgaGVpZ2h0PSI0NjQiIHJ4PSIxMTIiIGZpbGw9InVybCgjcGEpIi8+PHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iNDY0IiBoZWlnaHQ9IjQ2NCIgcng9IjExMiIgZmlsbD0idXJsKCNwYikiLz48cmVjdCB4PSIyNCIgeT0iMjQiIHdpZHRoPSI0NjQiIGhlaWdodD0iNDY0IiByeD0iMTEyIiBmaWxsPSJ1cmwoI3BjKSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02IDApIj48cGF0aCBkPSJNMTIyIDQwMkgyMTgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNzAgOTJWMzkyIiBzdHJva2Utd2lkdGg9IjQ4Ii8+PHBhdGggZD0iTTE3MCAyNTZMMzMwLjMgMTQwLjhNMTcwIDI1NkwzODguNCAzOTAuNCIgc3Ryb2tlLXdpZHRoPSI1NCIvPjxwYXRoIGQ9Ik00MDUuMiAxMzAuMUwzNjEuMyAxNjEuNkwzMjAuNSAxMDQuOEwzNjQuMyA3My4zIiBzdHJva2Utd2lkdGg9IjI4Ii8+PC9nPjxyZWN0IHg9Ii0yNy4wIiB5PSItMjcuMCIgd2lkdGg9IjU0IiBoZWlnaHQ9IjU0IiByeD0iOSIgZmlsbD0iIzJlNTA3NyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzcxLjAgMTExLjYpIHJvdGF0ZSgtMzUuNjkpIi8+PGNpcmNsZSBjeD0iMTcwIiBjeT0iMjU2IiByPSI0MCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjE3MCIgY3k9IjI1NiIgcj0iMTUiIGZpbGw9IiMyZTUwNzciLz48L2c+PC9zdmc+" width="150" height="150" alt="" loading="eager"><span class="wm-text">Kin<span>v</span>as</span></a><p>Paper on <a href="https://arxiv.org/abs/2612.44926">arXiv</a>. Code coming soon.</p><button id="motion-toggle" aria-pressed="false">Auto-play off</button><a href="#top" class="to-top">Back to top ↑</a></div>
 </footer>
 
 <dialog id="video-dialog" aria-labelledby="video-dialog-title"><div class="dialog-header"><h2 id="video-dialog-title">Kinvas · Project video <span class="muted">· with narration</span></h2><button id="close-dialog" aria-label="Close project video">✕</button></div><video id="full-video" controls="" playsinline="" preload="none" aria-label="Kinvas project video with narration"><source data-src="assets/media/project-video.mp4" type="video/mp4"></video><div class="video-chapters" aria-label="Chapters"><button data-video-time="0">0:00 Introduction</button><button data-video-time="11.4">0:11 Self-knowledge</button><button data-video-time="18.7">0:18 Camera canvas</button><button data-video-time="36">0:36 Proprioception canvas</button><button data-video-time="63.6">1:03 Foveation</button><button data-video-time="72.4">1:12 Joint model</button></div><p class="video-speed">Real-robot clips in this video play at 3× (DreamZero 6×).</p><details class="video-description"><summary>Text description <span aria-hidden="true">+</span></summary><p>Camera calibration maps every pixel to a ray in the robot-base frame; the unit-distance point along each ray is shown as colour. Forward kinematics poses the robot mesh, and its rendered surface points replace the rays on robot pixels. The combined canvas is paired pixel for pixel with RGB, static views are cropped around the projected gripper, and the model jointly predicts future video, canvas and actions. The results part shows selected real-robot and simulation rollouts; success rates come from the full evaluations.</p></details></dialog>
