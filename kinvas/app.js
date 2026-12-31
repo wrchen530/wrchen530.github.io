@@ -3,9 +3,9 @@ const colours = {ours:'#2e5077', rgb:'#4da1a9', pi:'#7c93b2', dz:'#9ca6b1'};
 const labels = {ours:'Kinvas-WAM', rgb:'RGB-only', pi:'π₀.₅', dz:'DreamZero'};
 const $ = (selector) => document.querySelector(selector);
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-// Video auto-play ignores the OS reduce-motion setting (the clips are muted content; the footer toggle stops them).
+// Video auto-play ignores the OS reduce-motion setting (the clips are muted content).
 // Decorative motion below (chart growth, label fades) still follows that setting.
-let motionEnabled = !navigator.connection?.saveData;
+const motionEnabled = !navigator.connection?.saveData;
 const manualPause = new WeakSet();
 const internalPause = new WeakMap();
 const reloadSuppressed = new WeakSet();
@@ -257,18 +257,6 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') { closeMenu(); menuToggle.focus(); }
 });
 
-const motionToggle = $('#motion-toggle');
-function updateMotionButton() {
-  motionToggle.setAttribute('aria-pressed', String(motionEnabled));
-  motionToggle.textContent = motionEnabled ? 'Auto-play on' : 'Auto-play off';
-}
-motionToggle.addEventListener('click', () => {
-  motionEnabled = !motionEnabled;
-  updateMotionButton();
-  if (!motionEnabled) for (const video of document.querySelectorAll('video:not(#full-video)')) pauseInternally(video);
-  else for (const video of visibleVideos) if (canAutoPlay(video)) safePlay(video);
-});
-updateMotionButton();
 updateMontageButton();
 
 const sectionObserver = new IntersectionObserver(entries => {
