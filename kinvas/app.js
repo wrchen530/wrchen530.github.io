@@ -3,7 +3,9 @@ const colours = {ours:'#2e5077', rgb:'#4da1a9', pi:'#7c93b2', dz:'#9ca6b1'};
 const labels = {ours:'Kinvas-WAM', rgb:'RGB-only', pi:'π₀.₅', dz:'DreamZero'};
 const $ = (selector) => document.querySelector(selector);
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-let motionEnabled = !motionPreference.matches && !navigator.connection?.saveData;
+// Video auto-play ignores the OS reduce-motion setting (the clips are muted content; the footer toggle stops them).
+// Decorative motion below (chart growth, label fades) still follows that setting.
+let motionEnabled = !navigator.connection?.saveData;
 const manualPause = new WeakSet();
 const internalPause = new WeakMap();
 const reloadSuppressed = new WeakSet();
@@ -76,7 +78,8 @@ function bindVideo(video) {
     if (reloadSuppressed.has(video)) return;
     const pending = internalPause.get(video) || 0;
     if (pending > 0) internalPause.set(video, pending - 1);
-    else manualPause.add(video);
+    // Only a pause the viewer made sticks; one from the browser or OS (app switch, screen lock) must not stop auto-play for good.
+    else if (navigator.userActivation?.isActive ?? true) manualPause.add(video);
   });
   video.addEventListener('play', () => { reloadSuppressed.delete(video); manualPause.delete(video); });
   video.addEventListener('loadeddata', () => {
@@ -265,12 +268,6 @@ motionToggle.addEventListener('click', () => {
   if (!motionEnabled) for (const video of document.querySelectorAll('video:not(#full-video)')) pauseInternally(video);
   else for (const video of visibleVideos) if (canAutoPlay(video)) safePlay(video);
 });
-motionPreference.addEventListener('change', event => {
-  if (!event.matches) return;
-  motionEnabled = false;
-  for (const video of document.querySelectorAll('video:not(#full-video)')) pauseInternally(video);
-  updateMotionButton();
-});
 updateMotionButton();
 updateMontageButton();
 
@@ -367,7 +364,7 @@ const animObserver = new IntersectionObserver(entries => {
 }, {threshold:0.25});
 for (const element of document.querySelectorAll('[data-anim]')) animObserver.observe(element);
 // Bar charts grow the first time they are seen.
-if (motionEnabled) document.documentElement.classList.add('anim-ready');
+if (motionEnabled && !motionPreference.matches) document.documentElement.classList.add('anim-ready');
 for (const element of document.querySelectorAll('.rw-card, .sp-chart, .abl, .rwc, .cam2-metrics')) animObserver.observe(element);
 const shift = $('#cam-shift');
 if (shift) {
@@ -412,7 +409,7 @@ if (heroSplit) {
   const swap = (el, text) => {
     if (el.dataset.text === text) return;
     el.dataset.text = text;
-    if (!motionEnabled || !el.textContent) { el.textContent = text; return; }
+    if (!motionEnabled || motionPreference.matches || !el.textContent) { el.textContent = text; return; }
     el.classList.add('is-swap');
     setTimeout(() => { el.textContent = el.dataset.text; el.classList.remove('is-swap'); }, 200);
   };
@@ -428,7 +425,7 @@ if (heroSplit) {
       const first = titleBox.dataset.index === undefined;
       titleBox.dataset.index = String(index);
       const set = () => { titleText.textContent = TITLES[index]; eyebrow.textContent = String(index + 1).padStart(2, '0'); titleBox.classList.remove('is-swap'); };
-      if (first || !motionEnabled) set(); else { titleBox.classList.add('is-swap'); setTimeout(set, 220); }
+      if (first || !motionEnabled || motionPreference.matches) set(); else { titleBox.classList.add('is-swap'); setTimeout(set, 220); }
     }
     for (const [name, list] of Object.entries(STATES)) { let text = list[0][1]; for (const [at, label] of list) if (t >= at) text = label; swap(tags[name], text); }
   };
