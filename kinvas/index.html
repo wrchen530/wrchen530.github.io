@@ -722,7 +722,7 @@ tr.ours td:last-child{border-radius:0}
 .rwc-axis span{position:absolute;right:0;bottom:calc(var(--y)*1%);transform:translateY(50%);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .rwc-group{position:relative;height:100%}
 .rwc-group.mean::before{content:"";position:absolute;inset:-8px -6px 0;border-radius:10px 10px 0 0;background:var(--navy-50)}
-.rwc-bars{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:4px;height:100%}
+.rwc-bars{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:8px;height:100%}
 .rwc-bar{position:relative;width:min(20px,21%);height:calc(var(--v)*1%);background:var(--c);border-radius:4px 4px 1px 1px;transition:height .9s cubic-bezier(.2,.7,.2,1) calc(var(--i)*35ms + 100ms)}
 .rwc-bar b{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;color:#7a8796;white-space:nowrap;font-variant-numeric:tabular-nums;transition:opacity .3s 1s}
 .rwc-bar.ours b{color:var(--navy);font-weight:700;font-size:12px}
@@ -736,12 +736,13 @@ tr.ours td:last-child{border-radius:0}
 .rwc-table .table-scroll{margin-top:8px}
 .anim-ready .rwc:not(.in-view) .rwc-bar{height:0}
 .anim-ready .rwc:not(.in-view) .rwc-bar b{opacity:0}
-@media (max-width:700px){.rwc-plot{height:190px}.rwc-plot,.rwc-labels{gap:6px;margin-left:28px}.rwc-axis{left:-28px}.rwc-bar{width:22%;gap:2px}.rwc-bar b{display:none}.rwc-bar.ours b{display:block;font-size:10.5px}.rwc-labels span{font-size:11px}.rwc-legend{justify-content:flex-start;font-size:12.5px}}
+@media (max-width:700px){.rwc-plot{height:190px}.rwc-bars{gap:4px}.rwc-plot,.rwc-labels{gap:6px;margin-left:28px}.rwc-axis{left:-28px}.rwc-bar{width:22%;gap:2px}.rwc-bar b{display:none}.rwc-bar.ours b{display:block;font-size:10.5px}.rwc-labels span{font-size:11px}.rwc-legend{justify-content:flex-start;font-size:12.5px}}
 .rwc-legend em{font-style:normal}
 .rwc-plot,.rwc-labels{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.45fr)}
 .rwc-group.mean .rwc-bar b{font-size:11px}
 .rwc-group.mean .rwc-bar.ours b{font-size:12.5px}
-.rwc-group.mean .rwc-bars{gap:12px}
+/* The Mean column is 1.45fr wide; pad its bars to one task column so bar width and spacing match every group */
+.rwc-group.mean .rwc-bars{padding-inline:calc((100% - 100% / 1.45) / 2)}
 /* Responsive pass, 2026-12-03 */
 .hero-media.hero-split{max-width:960px}
 @media (min-width:1700px){.hero-media.hero-split{max-width:1060px}}
