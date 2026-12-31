@@ -350,16 +350,39 @@ footer{border-top:1px solid var(--line);padding:28px 0}
 .media-error{display:none;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:12px 14px;border-radius:var(--r-sm);background:var(--card);font-size:14px;color:var(--ink)}
 .media-error.show{display:flex}
 .media-error button{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:6px 14px;min-height:38px}
-dialog{padding:0;border:0;border-radius:16px;width:min(1120px,94vw);max-height:94vh;overflow:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+dialog{padding:0;border:0;border-radius:16px;width:min(1120px,94vw,calc((94vh - 220px)*16/9));min-width:min(560px,94vw);max-height:94vh;overflow:auto;background:var(--ink);color:#c9d5dd;box-shadow:0 30px 80px -20px rgba(0,0,0,.55)}
 dialog::backdrop{background:rgba(16,30,42,.72);backdrop-filter:blur(4px)}
-.dialog-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
-.dialog-header h2{font-size:16px}
-.dialog-header button{border:0;background:none;font-size:18px;width:40px;height:40px}
-dialog video{max-height:72vh;background:#000}
-.video-chapters{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px;background:var(--card)}
-.video-chapters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13.5px;color:var(--navy);min-height:38px}
-.video-speed{font-size:14px;color:var(--muted);margin:12px 20px 0}
-.video-description{margin:12px 20px 18px;font-size:15px}
+.dialog-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 14px 14px 22px}
+.dialog-header h2{font-size:16px;color:#fff;letter-spacing:0}
+.dialog-meta{font-size:13px;color:#8fa2b0;margin-top:2px}
+.dialog-header button{flex:none;display:grid;place-items:center;border:0;border-radius:50%;width:40px;height:40px;background:rgba(255,255,255,.08);color:#e6edf1}
+.dialog-header button:hover{background:rgba(255,255,255,.16)}
+dialog :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+dialog video{aspect-ratio:16/9;height:auto;background:#000}
+/* Chapters reuse the hero's step bar: a thin track per chapter that fills as it plays */
+.video-chapters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding:16px 22px 6px}
+.video-chapters button{all:unset;box-sizing:border-box;align-self:start;cursor:pointer;position:relative;padding:12px 0 4px;font-size:13.5px;line-height:1.3;color:#aebdc8}
+.video-chapters button span{display:block;margin-bottom:2px;font-size:12px;font-variant-numeric:tabular-nums;color:#7d909e}
+.video-chapters button::before,.video-chapters button::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:2px;background:rgba(255,255,255,.14)}
+.video-chapters button::after{background:var(--teal);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .25s linear}
+.video-chapters button:hover{color:#fff}
+.video-chapters button[aria-current]{color:#fff;font-weight:600}
+.video-chapters button[aria-current] span{color:var(--teal)}
+.video-chapters button:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:4px}
+.dialog-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:8px 22px 16px}
+.video-speed{font-size:13.5px;color:#8fa2b0;text-wrap:pretty}
+.video-description{font-size:14.5px}
+.video-description[open]{flex-basis:100%}
+dialog summary{color:#e6edf1;font-weight:500;gap:10px}
+dialog details p{color:#c9d5dd;line-height:1.6;max-width:75ch}
+@media (max-width:700px){
+  dialog{width:calc(100vw - 16px);max-width:none;min-width:0;border-radius:14px}
+  .dialog-header{padding:10px 10px 10px 16px}
+  .video-chapters{display:flex;gap:16px;overflow-x:auto;padding:14px 16px 4px;scroll-padding:0 16px;scroll-snap-type:x proximity;scrollbar-width:none}
+  .video-chapters::-webkit-scrollbar{display:none}
+  .video-chapters button{flex:0 0 auto;min-width:92px;scroll-snap-align:start}
+  .dialog-foot{padding:6px 16px 14px}
+}
 summary{cursor:pointer;font-weight:600;color:var(--navy);list-style:none;display:flex;justify-content:space-between;min-height:30px;align-items:center}
 summary::-webkit-details-marker{display:none}
 details[open] summary span{transform:rotate(45deg)}
@@ -1018,7 +1041,7 @@ tr.ours td:last-child{border-radius:0}
   <div class="wrap footer-inner"><a class="wordmark" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InBhIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGIzZjllIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTNkOTViIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InBiIiB4MT0iMSIgeTE9IjAiIHgyPSIuNSIgeTI9Ii41Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjZjRmOGMiIHN0b3Atb3BhY2l0eT0iLjkyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjY2Y0ZjhjIiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icGMiIHgxPSIwIiB5MT0iMSIgeDI9Ii41IiB5Mj0iLjUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJiOGE4MyIgc3RvcC1vcGFjaXR5PSIuOTIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyYjhhODMiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjQ2NCIgaGVpZ2h0PSI0NjQiIHJ4PSIxMTIiIGZpbGw9InVybCgjcGEpIi8+PHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iNDY0IiBoZWlnaHQ9IjQ2NCIgcng9IjExMiIgZmlsbD0idXJsKCNwYikiLz48cmVjdCB4PSIyNCIgeT0iMjQiIHdpZHRoPSI0NjQiIGhlaWdodD0iNDY0IiByeD0iMTEyIiBmaWxsPSJ1cmwoI3BjKSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02IDApIj48cGF0aCBkPSJNMTIyIDQwMkgyMTgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xNzAgOTJWMzkyIiBzdHJva2Utd2lkdGg9IjQ4Ii8+PHBhdGggZD0iTTE3MCAyNTZMMzMwLjMgMTQwLjhNMTcwIDI1NkwzODguNCAzOTAuNCIgc3Ryb2tlLXdpZHRoPSI1NCIvPjxwYXRoIGQ9Ik00MDUuMiAxMzAuMUwzNjEuMyAxNjEuNkwzMjAuNSAxMDQuOEwzNjQuMyA3My4zIiBzdHJva2Utd2lkdGg9IjI4Ii8+PC9nPjxyZWN0IHg9Ii0yNy4wIiB5PSItMjcuMCIgd2lkdGg9IjU0IiBoZWlnaHQ9IjU0IiByeD0iOSIgZmlsbD0iIzJlNTA3NyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzcxLjAgMTExLjYpIHJvdGF0ZSgtMzUuNjkpIi8+PGNpcmNsZSBjeD0iMTcwIiBjeT0iMjU2IiByPSI0MCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjE3MCIgY3k9IjI1NiIgcj0iMTUiIGZpbGw9IiMyZTUwNzciLz48L2c+PC9zdmc+" width="150" height="150" alt="" loading="eager"><span class="wm-text">Kin<span>v</span>as</span></a><p>Paper on <a href="https://arxiv.org/abs/2612.44926">arXiv</a>.</p><a href="#top" class="to-top">Back to top ↑</a></div>
 </footer>
 
-<dialog id="video-dialog" aria-labelledby="video-dialog-title"><div class="dialog-header"><h2 id="video-dialog-title">Kinvas · Project video <span class="muted">· with narration</span></h2><button id="close-dialog" aria-label="Close project video">✕</button></div><video id="full-video" controls="" playsinline="" preload="none" aria-label="Kinvas project video with narration"><source data-src="assets/media/project-video.mp4" type="video/mp4"></video><div class="video-chapters" aria-label="Chapters"><button data-video-time="0">0:00 Introduction</button><button data-video-time="11.4">0:11 Self-knowledge</button><button data-video-time="18.7">0:18 Camera canvas</button><button data-video-time="36">0:36 Proprioception canvas</button><button data-video-time="63.6">1:03 Foveation</button><button data-video-time="72.4">1:12 Joint model</button></div><p class="video-speed">Real-robot clips in this video play at 3× (DreamZero 6×).</p><details class="video-description"><summary>Text description <span aria-hidden="true">+</span></summary><p>Camera calibration maps every pixel to a ray in the robot-base frame; the unit-distance point along each ray is shown as colour. Forward kinematics poses the robot mesh, and its rendered surface points replace the rays on robot pixels. The combined canvas is paired pixel for pixel with RGB, static views are cropped around the projected gripper, and the model jointly predicts future video, canvas and actions. The results part shows selected real-robot and simulation rollouts; success rates come from the full evaluations.</p></details></dialog>
+<dialog id="video-dialog" aria-labelledby="video-dialog-title"><div class="dialog-header"><div><h2 id="video-dialog-title">Kinvas project video</h2><p class="dialog-meta">4:14, with narration</p></div><button id="close-dialog" aria-label="Close project video"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><video id="full-video" controls="" playsinline="" preload="none" aria-label="Kinvas project video with narration"><source data-src="assets/media/project-video.mp4" type="video/mp4"></video><div class="video-chapters" role="group" aria-label="Chapters"><button data-video-time="0"><span>0:00</span> Introduction</button><button data-video-time="11.4"><span>0:11</span> Self-knowledge</button><button data-video-time="18.7"><span>0:18</span> Camera canvas</button><button data-video-time="36"><span>0:36</span> Proprioception canvas</button><button data-video-time="63.6"><span>1:03</span> Foveation</button><button data-video-time="72.4"><span>1:12</span> Joint model</button><button data-video-time="90"><span>1:30</span> Results</button></div><div class="dialog-foot"><p class="video-speed">Real-robot clips in this video play at 3× (DreamZero 6×).</p><details class="video-description"><summary>Text description <span aria-hidden="true">+</span></summary><p>Camera calibration maps every pixel to a ray in the robot-base frame; the unit-distance point along each ray is shown as colour. Forward kinematics poses the robot mesh, and its rendered surface points replace the rays on robot pixels. The combined canvas is paired pixel for pixel with RGB, static views are cropped around the projected gripper, and the model jointly predicts future video, canvas and actions. The results part shows selected real-robot and simulation rollouts; success rates come from the full evaluations.</p></details></div></dialog>
 <noscript><style>.segmented,#menu-toggle,.media-toggle,[data-open-video],#method-replay{display:none!important}[data-anim] .story-text,[data-anim] .story-visual,[data-anim] .story-tasks-head,[data-anim] .cam2-tasks,[data-anim] .cam2-metrics,.cam-dist .rd,.cam-curve .band,.cam-curve .pt,.cam-curve .cursor{opacity:1!important;transform:none!important}.cam-dist .rd{opacity:.5!important}.cam-curve .band{opacity:.14!important}.cam-dist .fr,.cam-curve .curve{stroke-dashoffset:0!important}.mbar{transform:none!important}#primary-nav{display:flex!important;position:static!important;flex-wrap:wrap;gap:4px 16px!important;padding:0!important;box-shadow:none!important;border:0!important}.site-header{flex-wrap:wrap;height:auto;padding-block:12px}.reading-progress{display:none}</style><p class="wrap noscript-note">This page is readable without JavaScript. Videos and interactive comparisons need JavaScript.</p></noscript>
 
 

@@ -239,6 +239,24 @@ for (const button of document.querySelectorAll('[data-video-time]')) button.addE
   if (fullVideo.readyState >= 1) seek();
   else fullVideo.addEventListener('loadedmetadata', seek, {once:true});
 });
+// Chapter bar: the playing chapter is marked and its track fills; on phones the row scrolls to keep it in view.
+const chapters = [...document.querySelectorAll('[data-video-time]')];
+let shownChapter = -1;
+function updateChapters() {
+  const t = fullVideo.currentTime;
+  chapters.forEach((button, k) => {
+    const start = Number(button.dataset.videoTime);
+    const stop = k + 1 < chapters.length ? Number(chapters[k + 1].dataset.videoTime) : (fullVideo.duration || Infinity);
+    button.style.setProperty('--p', Math.min(1, Math.max(0, (t - start) / (stop - start))));
+    const current = t >= start && (t < stop || k === chapters.length - 1);
+    if (!current) { button.removeAttribute('aria-current'); return; }
+    button.setAttribute('aria-current', 'true');
+    const row = button.parentElement;
+    if (k !== shownChapter && row.scrollWidth > row.clientWidth) row.scrollTo({left: button.offsetLeft - chapters[0].offsetLeft, behavior: motionPreference.matches ? 'auto' : 'smooth'});
+    shownChapter = k;
+  });
+}
+for (const type of ['timeupdate', 'seeked', 'loadedmetadata']) fullVideo.addEventListener(type, updateChapters);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) for (const video of document.querySelectorAll('video')) pauseInternally(video);
   else if (motionEnabled && !dialog.open) for (const video of visibleVideos) if (!manualPause.has(video)) safePlay(video);
